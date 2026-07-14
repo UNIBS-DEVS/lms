@@ -17,9 +17,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => RoleMiddleware::class,
             'admin.trainer' => AdminTrainerMiddleware::class,
-            'tenant' => TenantMiddleware::class,
+            // 'tenant' => TenantMiddleware::class,
+            'tenant' => \App\Http\Middleware\SetTenant::class,
 
         ]);
+
+        $middleware->prependToPriorityList(
+            \Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class,
+            \App\Http\Middleware\SetTenant::class
+        );
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
